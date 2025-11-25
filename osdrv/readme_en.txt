@@ -1,15 +1,14 @@
 1.How to use Makefile of directory osdrv:
 Note: a. This readme describes ss928v100.
-      b. The Bootloaders are compiled with aarch64-v01c01-linux-gnu 64bit toolchain. 
+      b. The Bootloaders are compiled with aarch64-openeuler-linux-gnu 64bit toolchain. 
 
 The specific commands are as follows
 (1)Compile the entire osdrv directory:
     make all
     Default Compilation:
-    make LLVM=1 BOOT_MEDIA=spi CHIP=ss928v100 all
+    make LLVM=0 BOOT_MEDIA=emmc CHIP=ss928v100 all
 
 parameter explain:
-LLVM: 1 means that the kernel is compiled with LLVM, and 0 means GCC.
 CHIP: Can be ss928v100 or ss927v100, default is ss928v100.
 BOOT_MEDIA:include spi and nand. Use 'spi' when you want to use spinor flash/spinand flash. Use 'nand' when you want to use nand flash only.Use 'emmc' when you want to use emmc only.
 
@@ -20,9 +19,8 @@ BOOT_MEDIA:include spi and nand. Use 'spi' when you want to use spinor flash/spi
 
 The following compilation command takes ss928v100 as an example.
 (4)Separately compile kernel:
-        LLVM version: make LLVM=1 BOOT_MEDIA=spi atf -j 20
-        GCC  version: make LLVM=0 BOOT_MEDIA=spi atf -j 20
-        (Notes: BOOT_MEDIA can be spi, nand or emmc)
+    make LLVM=0 BOOT_MEDIA=spi atf -j 20
+    (Notes: BOOT_MEDIA can be spi, nand or emmc)
 
 (5)Separately compile uboot for quick boot solution and "Boot Image" for non-sercure boot solution:
         make BOOT_MEDIA=spi gslboot_build -j 20

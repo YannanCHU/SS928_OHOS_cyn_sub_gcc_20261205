@@ -1,16 +1,15 @@
 1.osdrv 顶层 Makefile 使用说明
 注意：a. 本 readme 针对 ss928v100 进行说明;
-      	b. bootloader 使用 aarch64-v01c01-linux-gnu 64bit工具链进行编译，当前版本为gcc-arm-10.3-2021.07-x86_64-aarch64-v01c01-linux-gnu，使用前需要将其添加到环境变量中
+      	b. bootloader 使用  aarch64-openeuler-linux-gnu 64bit工具链进行编译，需要从https://gitee.com/openeuler/yocto-meta-openeuler/releases下载，使用前需要将其添加到环境变量中
 
 编译具体命令如下：
 
 (1)编译整个osdrv目录：
     make all
     默认编译:
-    make LLVM=1 BOOT_MEDIA=spi CHIP=ss928v100 all
+    make LLVM=0 BOOT_MEDIA=emmc CHIP=ss928v100 all
 
 参数说明：
-LLVM：1 表示使用 LLVM 编译内核，0 则使用 GCC
 CHIP：可以是ss928v100或ss927v100,默认为ss928v100。
 BOOT_MEDIA：spi nor或spi nand启动选择spi；并口nand启动选择nand；emmc启动选择emmc。
 
@@ -20,9 +19,8 @@ BOOT_MEDIA：spi nor或spi nand启动选择spi；并口nand启动选择nand；em
 (3)彻底清除整个osdrv目录的编译中间文件：
     make distclean
 
-(4)单独编译kernel image，在 osdrv 目录执行以下命令（2选1）：
-        LLVM 版本：make LLVM=1 BOOT_MEDIA=spi atf -j 20
-        GCC  版本：make LLVM=0 BOOT_MEDIA=spi atf -j 20
+(4)单独编译kernel image，在 osdrv 目录执行以下命令：
+        make LLVM=0 BOOT_MEDIA=spi atf -j 20
         说明：根据实际情况，BOOT_MEDIA 可选 spi、nand 或 emmc
 
 (5)单独编译快速启动的 uboot 或非安全启动的 Boot Image，在 osdrv 目录执行以下命令：
