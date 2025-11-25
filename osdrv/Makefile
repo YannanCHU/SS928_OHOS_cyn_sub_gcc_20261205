@@ -2,7 +2,7 @@
 #	prepare param
 ##########################################################################################
 export OSDRV_DIR=$(shell pwd)
-
+SHELL := /bin/bash
 ifeq ($(OSDRV_DIR)/../open_source, $(wildcard $(OSDRV_DIR)/../open_source))
 OPEN_SOURCE=$(OSDRV_DIR)/../open_source
 else ifeq ($(OSDRV_DIR)/../../open_source, $(wildcard $(OSDRV_DIR)/../../open_source))
@@ -17,13 +17,13 @@ $(error )
 endif
 
 MAKE=make
-LLVM ?= 1
+LLVM ?= 0
 export CHIP?=ss928v100
-export OSDRV_CROSS ?= aarch64-v01c01-linux-gnu
+export OSDRV_CROSS ?= aarch64-openeuler-linux-gnu
 export CROSS_COMPILE=$(OSDRV_CROSS)-
 export BUILD :=all
 ARCH_TYPE ?= arm64
-BOOT_MEDIA ?= spi
+BOOT_MEDIA ?= emmc
 
 ifneq ($(CHIP),ss928v100)
 ifneq ($(CHIP),ss927v100)
@@ -188,14 +188,14 @@ gslboot_build:boot
 	cp $(UBOOT_DIR)/$(UBOOT_VER)/u-boot-$(CHIP).bin $(BOOT_COMPILE_DIR)/u-boot-original.bin
 	cp $(OSDRV_DIR)/components/boot/gsl/pub/gsl.bin $(BOOT_COMPILE_DIR)/gsl.bin
 
-	python $(OSDRV_DIR)/components/boot/image_map/oem/oem_quick_build.py
+	python $(OSDRV_DIR)/components/boot/image_map/oem/oem_quick_build.py;
 	cp $(BOOT_COMPILE_DIR)/image/oem/boot_image.bin $(OSDRV_DIR)/pub/$(PUB_IMAGE)/boot_image.bin
 	@echo -e $(GREEN)"---------finish osdrv work"  $(DONE)
 
 gslboot_clean:
 	make -C $(OSDRV_DIR)/components/boot/gsl clean
-	python $(OSDRV_DIR)/components/boot/image_map/oem/oem_main.py clean
-	python $(OSDRV_DIR)/components/boot/image_map/third_party/third_party_main.py clean
+	python $(OSDRV_DIR)/components/boot/image_map/oem/oem_main.py clean;
+	python $(OSDRV_DIR)/components/boot/image_map/third_party/third_party_main.py clean;
 	rm -f $(BOOT_COMPILE_DIR)/.reg
 	rm -f $(BOOT_COMPILE_DIR)/u-boot-original.bin
 	rm -f $(BOOT_COMPILE_DIR)/gsl.bin

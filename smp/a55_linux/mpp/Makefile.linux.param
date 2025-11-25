@@ -33,14 +33,14 @@ CLANG_VER := $(shell clang -v 2>&1 | awk '/clang version/ {print $$3}')
 MPP_SYSROOT := $(CLANG_DIR)/../sysroot/
 SYSROOT_PATH ?= $(MPP_SYSROOT)
 COMPILER_PATH ?= $(CLANG_DIR)
-export CC:=$(COMPILER_PATH)/clang --target=aarch64-linux-ohos -Wno-unused-command-line-argument --sysroot $(SYSROOT_PATH) -isystem $(SYSROOT_PATH)/usr/include
+export CC:=$(COMPILER_PATH)/clang --target=aarch64-linux-ohos -Wno-unused-command-line-argument --sysroot $(SYSROOT_PATH) -isystem $(SYSROOT_PATH)/usr/include/aarch64-linux-ohos
 export LLVM_KERNEL_TOOLCHAIN_ARGS:=LLVM=1 KBUILD_MODPOST_WARN=1 CROSS_COMPILE=$(CROSS_COMPILE) CC="$(CC)"
 CC += -fuse-ld=lld -rtlib=compiler-rt
 else
 export LLVM_KERNEL_TOOLCHAIN_ARGS:=KBUILD_MODPOST_WARN=1
 GCC_DIR := $(shell dirname $$(which $(CC)))
 GCC_VER := $(shell $(CC) -v 2>&1 | awk '/gcc version/ {print $$3}')
-MPP_CFLAGS += -isystem $(GCC_DIR)/../lib/gcc/aarch64-linux-gnu/$(GCC_VER)/include/ -Wno-unused-command-line-argument
+MPP_CFLAGS += -isystem $(GCC_DIR)/../lib64/gcc/aarch64-openeuler-linux-gnu/$(GCC_VER)/include/ --sysroot $(GCC_DIR)/../aarch64-openeuler-linux-gnu/sysroot/ -Wno-unused-command-line-argument
 endif
 export AR:=$(CROSS)ar
 
