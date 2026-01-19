@@ -5,12 +5,12 @@
  * modify it under the terms of the GNU General Public License
  * as published by the Free Software Foundation; either version 2
  * of the License, or (at your option) any later version.
- * 
+ *
  * This program is distributed in the hope that it will be useful,
  * but WITHOUT ANY WARRANTY; without even the implied warranty of
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
  * GNU General Public License for more details.
- * 
+ *
  * You should have received a copy of the GNU General Public License
  * along with this program; if not, see
  * <https://www.gnu.org/licenses/>.
@@ -74,6 +74,15 @@ int osal_down_trylock(osal_semaphore_t *sem);
 void osal_up(osal_semaphore_t *sem);
 /* notice:must be called when kmod exit, other wise will lead to memory leak; */
 void osal_sema_destroy(osal_semaphore_t *sem);
+
+/* completion api */
+#define OSAL_HZ    100
+typedef struct osal_completion {
+    void *comp;
+} osal_completion_t;
+void osal_init_completion(struct osal_completion *comp);
+int osal_wait_for_completion_timeout(struct osal_completion *comp, long timeout_ms);
+void osal_complete(struct osal_completion *comp);
 
 /* mutex api */
 typedef struct osal_mutex {

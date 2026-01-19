@@ -275,7 +275,7 @@ static td_s32 sample_hnr_set_attr(ot_vi_pipe vi_pipe, sample_hnr_param *hnr_para
     }
 
     hnr_attr.enable = TD_TRUE;
-    hnr_attr.bnr_bypass = (hnr_param->normal_blend == TD_TRUE) ? TD_FALSE : TD_TRUE;
+    hnr_attr.bnr_bypass =  TD_FALSE;
     hnr_attr.normal_blend = hnr_param->normal_blend;
     hnr_attr.op_type = OT_OP_MODE_MANUAL;
     hnr_attr.manual_attr.param.sfs = 31; /* sfs: 31 */

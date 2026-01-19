@@ -1544,80 +1544,6 @@ sys_init_failed:
     return ret;
 }
 
-static td_void sample_vi_get_four_vi_cfg(sample_sns_type sns_type, sample_vi_cfg *vi_cfg, td_s32 dev_num)
-{
-    td_s32 i;
-
-    for (i = 0; i < dev_num; i++) {
-        sample_comm_vi_get_default_vi_cfg(sns_type, &vi_cfg[i]);
-        sample_comm_vi_get_mipi_info_by_dev_id(sns_type, i, &vi_cfg[i].mipi_info);
-        vi_cfg[i].mipi_info.divide_mode = LANE_DIVIDE_MODE_3;
-
-        vi_cfg[i].dev_info.vi_dev = i;
-        vi_cfg[i].bind_pipe.pipe_id[0] = i;
-        vi_cfg[i].grp_info.grp_num = 1;
-        vi_cfg[i].grp_info.fusion_grp[0] = i;
-        vi_cfg[i].grp_info.fusion_grp_attr[0].pipe_id[0] = i;
-
-        vi_cfg[i].sns_info.sns_clk_src = i;
-        vi_cfg[i].sns_info.sns_rst_src = i;
-    }
-
-    vi_cfg[0].sns_info.bus_id = 2; /* arg0: i2c5 */
-    vi_cfg[1].sns_info.bus_id = 3; /* arg1: i2c3 */
-    vi_cfg[2].sns_info.bus_id = 5; /* arg2: i2c5 */
-    vi_cfg[3].sns_info.bus_id = 4; /* arg3: i2c4 */
-}
-
-/* Set pin_mux i2c2-5 & sensor0-3 & sensor_slave0/1_en & MIPI0 & MIPI1 before using this sample! */
-static td_s32 sample_vio_four_sensor(td_void)
-{
-    td_s32 ret;
-    ot_vi_vpss_mode_type mode_type = OT_VI_OFFLINE_VPSS_ONLINE;
-    ot_vi_video_mode video_mode = OT_VI_VIDEO_MODE_NORM;
-    const ot_vi_chn vi_chn = 0;
-    ot_vpss_grp vpss_grp[4] = {0, 1, 2, 3}; /* 4 vpss grp:0/1/2/3 */
-    const td_u32 grp_num = 4; /* 4 vpss grp */
-    const ot_vpss_chn vpss_chn = 0;
-    sample_vi_cfg vi_cfg[OT_VI_MAX_DEV_NUM];
-    sample_sns_type sns_type = SENSOR0_TYPE;
-    ot_size in_size;
-    td_s32 i;
-
-    ret = sample_vio_sys_init(mode_type, video_mode, VB_MULTI_YUV_CNT, VB_MULTI_RAW_CNT);
-    if (ret != TD_SUCCESS) {
-        goto sys_init_failed;
-    }
-
-    sample_comm_vi_get_size_by_sns_type(sns_type, &in_size);
-
-    sample_vi_get_four_vi_cfg(sns_type, vi_cfg, OT_VI_MAX_DEV_NUM);
-    ret = sample_vio_start_multi_vi_vpss(vi_cfg, vpss_grp, OT_VI_MAX_DEV_NUM, OT_VI_MAX_DEV_NUM); // 4 route
-    if (ret != TD_SUCCESS) {
-        goto start_vi_vpss_failed;
-    }
-
-    ret = sample_vio_start_venc_and_vo(vpss_grp, grp_num, &in_size);
-    if (ret != TD_SUCCESS) {
-        goto start_venc_and_vo_failed;
-    }
-
-    sample_get_char();
-
-    sample_vio_stop_venc_and_vo(vpss_grp, grp_num);
-
-start_venc_and_vo_failed:
-    for (i = 0; i < OT_VI_MAX_DEV_NUM; i++) {
-        sample_vio_stop_vpss(vpss_grp[i]);
-        sample_comm_vi_un_bind_vpss(i, vi_chn, vpss_grp[i], vpss_chn);
-    }
-    sample_comm_vi_stop_four_vi(vi_cfg, OT_VI_MAX_DEV_NUM);
-start_vi_vpss_failed:
-    sample_comm_sys_exit();
-sys_init_failed:
-    return ret;
-}
-
 static td_void sample_vio_usage(char *prg_name)
 {
     printf("usage : %s <index> \n", prg_name);
@@ -1631,10 +1557,9 @@ static td_void sample_vio_usage(char *prg_name)
     printf("    (6) input yuv mux           :vi 4mux yuv input -> vpss -> venc && vo.\n");
     printf("    (7) user pic                :vi user pic (offline) -> vpss -> venc && vo.\n");
     printf("    (8) two sensor              :vi two sensor (offline) -> vpss -> venc && vo.\n");
-    printf("    (9) four sensor             :vi four sensor (offline) -> vpss -> venc && vo.\n");
-    printf("    (10) switch mode            :vi linear switch to wdr -> vpss -> venc && vo.\n");
-    printf("    (11) wdr send route         :vi wdr(offline) -> isp_runonce -> vpss(Offline) -> venc && vo.\n");
-    printf("    (12) switch resolution      :vi 4K switch to FHD -> vpss -> venc && vo.\n");
+    printf("    (9) switch mode            :vi linear switch to wdr -> vpss -> venc && vo.\n");
+    printf("    (10) wdr send route         :vi wdr(offline) -> isp_runonce -> vpss(Offline) -> venc && vo.\n");
+    printf("    (11) switch resolution      :vi 4K switch to FHD -> vpss -> venc && vo.\n");
 }
 
 static td_void sample_vio_handle_sig(td_s32 signo)
@@ -1687,16 +1612,13 @@ static td_s32 sample_vio_execute_case(td_u32 case_index)
         case 8: /* 8 two sensor */
             ret = sample_vio_two_sensor();
             break;
-        case 9: /* 9 four sensor */
-            ret = sample_vio_four_sensor();
-            break;
-        case 10: /* 10 switch mode */
+        case 9: /* 9 switch mode */
             ret = sample_vio_switch_mode();
             break;
-        case 11: /* 11 wdr runonce route */
+        case 10: /* 10 wdr runonce route */
             ret = sample_vio_wdr_send_frame();
             break;
-        case 12: /* 12 switch resolution */
+        case 11: /* 11 switch resolution */
             ret = sample_vio_switch_resolution();
             break;
         default:

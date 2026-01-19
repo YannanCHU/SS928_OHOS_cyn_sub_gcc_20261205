@@ -43,18 +43,9 @@ static td_void sample_uvc_get_default_pic_buf_attr(ot_size *pic_size, ot_pic_buf
 
 static td_void sample_uvc_get_sensor_size(sample_sns_type sns_type, ot_size *sensor_size)
 {
-    switch (sns_type) {
-        case HY_S0603_MIPI_8M_30FPS_12BIT:
-        case HY_S0603_MIPI_8M_30FPS_10BIT_WDR2TO1:
-            sensor_size->width = 3840;      /* 3840: width */
-            sensor_size->height = 2160;     /* 2160: height */
-            return;
-
-        default:
-            sensor_size->width = 3840;      /* 3840: width */
-            sensor_size->height = 2160;     /* 2160: height */
-            return;
-    }
+    ot_unused(sns_type);
+    sensor_size->width = 3840;      /* 3840: width */
+    sensor_size->height = 2160;     /* 2160: height */
 }
 
 static td_bool sample_uvc_is_need_venc(unsigned int format)

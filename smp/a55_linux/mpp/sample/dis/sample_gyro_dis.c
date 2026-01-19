@@ -30,6 +30,8 @@
 #include "sample_fov2ldc.h"
 #include "sample_comm.h"
 #include "sample_dis.h"
+#include "ot_osal.h"
+#include "ot_osal_user.h"
 
 #ifdef __cplusplus
 #if __cplusplus
@@ -389,12 +391,6 @@ end:
 td_s32 sample_dis_start_gyro(ot_dis_pdt_type pdt_type)
 {
     td_s32 ret;
-
-    ret = sample_spi_init();
-    if (ret != TD_SUCCESS) {
-        sample_print("init spi fail.ret:0x%x !\n", ret);
-        return ret;
-    }
 
     ret = sample_motionsensor_init(pdt_type);
     if (ret != TD_SUCCESS) {

@@ -59,10 +59,12 @@ void osal_exit(void);
 int osal_select(int nfds, osal_fd_set *readfds, osal_fd_set *writefds, osal_fd_set *exceptfds, struct timeval *timeout);
 void osal_FD_ZERO(osal_fd_set *set);
 void osal_FD_SET(int fd, osal_fd_set *set);
+void osal_FD_CLR(int fd, osal_fd_set *set);
 int osal_FD_ISSET(int fd, osal_fd_set *set);
 
 #define OSAL_FD_ZERO  osal_FD_ZERO
 #define OSAL_FD_SET   osal_FD_SET
+#define OSAL_FD_CLR   osal_FD_CLR
 #define OSAL_FD_ISSET osal_FD_ISSET
 
 #else // kernel space

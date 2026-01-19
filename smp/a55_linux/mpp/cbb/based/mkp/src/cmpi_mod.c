@@ -134,7 +134,7 @@ td_void cmpi_exit_modules(td_void)
 /* this function has similar requirement than cmpi_exit_modules.  */
 td_s32 cmpi_init_modules(td_void)
 {
-    umap_module *tmp = TD_NULL;
+    umap_module *tmp = TD_NULL, *exit_tmp = TD_NULL;
 
     osal_list_for_each_entry(tmp, &g_mod_list, list) {
         /* already been inited */
@@ -158,14 +158,14 @@ td_s32 cmpi_init_modules(td_void)
 fail:
 
     /* release modules inited before. */
-    osal_list_for_each_entry_reverse(tmp, &tmp->list, list) {
-        if (!tmp->inited) {
+    osal_list_for_each_entry_reverse(exit_tmp, &tmp->list, list) {
+        if (!exit_tmp->inited) {
             continue;
         }
 
-        tmp->pfn_exit();
+        exit_tmp->pfn_exit();
 
-        tmp->inited = TD_FALSE;
+        exit_tmp->inited = TD_FALSE;
     }
 
     return -1;

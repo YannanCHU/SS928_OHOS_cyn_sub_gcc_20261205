@@ -248,6 +248,74 @@ static td_s32 SENSOR_I2C_init()
     return ot_dev_init();
 }
 
+static td_s32 PWM_init()
+{
+    return ot_pwm_mod_init();
+}
+
+static td_s32 PIRIS_init()
+{
+    return ot_piris_mod_init();
+}
+#ifdef OT_GYRODIS_SUPPORT
+static td_s32 GYRO_SPI_init()
+{
+    return ot_motionsensor_mod_init();
+}
+
+static td_s32 GYRO_DIS_init()
+{
+    return ot_gyrodis_mod_init();
+}
+
+static td_s32 MOTION_FUSION_init()
+{
+    return motionfusion_init();
+}
+
+static td_s32 MOTION_SENSOR_MNG_init()
+{
+    return ot_motionsensor_mng_init();
+}
+
+static td_s32 MOTION_SENSOR_CHIP_init()
+{
+    return ot_motionsensor_chip_init();
+}
+
+static td_s32 GYRO_init()
+{
+    td_s32 ret;
+
+    ret = GYRO_SPI_init();
+    if (ret != 0) {
+        printf("spi init error.\n");
+    }
+
+    ret = GYRO_DIS_init();
+    if (ret != 0) {
+        printf("gyrodis init error.\n");
+    }
+
+    ret = MOTION_FUSION_init();
+    if (ret != 0) {
+        printf("mfusion init error.\n");
+    }
+
+    ret = MOTION_SENSOR_MNG_init();
+    if (ret != 0) {
+        printf("msensor_mng init error.\n");
+    }
+
+    ret = MOTION_SENSOR_CHIP_init();
+    if (ret != 0) {
+        printf("msensor_chip init error.\n");
+    }
+
+    return ret;
+}
+#endif
+
 static td_s32 basic_mod_init()
 {
     td_s32 ret;
@@ -303,7 +371,7 @@ static td_s32 common_mod_init()
     return ret;
 }
 
-static td_s32 svp_mod_init()
+static td_void svp_mod_init()
 {
     td_s32 ret;
     ret = IVE_init();
@@ -334,11 +402,9 @@ static td_s32 svp_mod_init()
 #else
     ret = PQP_init();
     if (ret != 0) {
-        printf("qpq init error.\n");
+        printf("pqp init error.\n");
     }
 #endif
-
-    return ret;
 }
 
 static td_s32 business_mod_init()
@@ -415,12 +481,31 @@ static td_s32 business_mod_init1()
         printf("vdec init error.\n");
     }
 
-    ret = svp_mod_init();
-    if (ret != 0) {
-        printf("svp init error.\n");
-    }
+    svp_mod_init();
 
     AUDIO_init();
+
+    return ret;
+}
+
+static td_s32 business_mod_init2()
+{
+    td_s32 ret;
+
+    ret = SENSOR_I2C_init();
+    if (ret != 0) {
+        printf("sensor i2c init error.\n");
+    }
+
+    ret = PWM_init();
+    if (ret != 0) {
+        printf("pwm init error.\n");
+    }
+
+    ret = PIRIS_init();
+    if (ret != 0) {
+        printf("piris init error.\n");
+    }
 
     return ret;
 }
@@ -453,11 +538,17 @@ td_void SDK_init(void)
         return;
     }
 
-    ret = SENSOR_I2C_init();
+    ret = business_mod_init2();
     if (ret != 0) {
-        printf("sensor i2c init error.\n");
+        printf("business_mod_init2 error.\n");
+        return;
     }
-
+#ifdef OT_GYRODIS_SUPPORT
+    ret = GYRO_init();
+    if (ret != 0) {
+        printf("gyro_dis init error.\n");
+    }
+#endif
     printf("SDK init ok...\n");
 }
 

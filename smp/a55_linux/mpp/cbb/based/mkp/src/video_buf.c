@@ -3203,9 +3203,9 @@ static void vb_proc_show_module_pool(struct osal_proc_dir_entry *s)
         }
         osal_seq_printf(s, "----------------------------------------%s----------------"
             "----------------------------------------------------------------\n", pool->ac_pool_name);
-        osal_seq_printf(s, "%-8s" "%-20s" "%-20s" "%-8s" "%-7s" "%-10s" "%-8s" "%-8s" "%-8s" "\n",
+        osal_seq_printf(s, "%-8s" "%-20s" "%-20s" "%-8s" "%-7s" "%-15s" "%-8s" "%-8s" "%-8s" "\n",
             "pool_id", "phys_addr", "virt_addr", "is_comm", "owner", "blk_sz", "blk_cnt", "free", "min_free");
-        osal_seq_printf(s, "%-8u" "0x%-18lx" "0x%-18lx" "%-8d" "%-7d" "%-10llu" "%-8d" "%-8u" "%-8u" "\n",
+        osal_seq_printf(s, "%-8u" "0x%-18lx" "0x%-18lx" "%-8d" "%-7d" "%-15llu" "%-8d" "%-8u" "%-8u" "\n",
             pool->pool_id, (td_ulong)pool->pool_phy_addr, (td_ulong)(td_uintptr_t)pool->pool_vir_addr,
             pool->is_comm_pool, pool->pool_owner, pool->blk_size, pool->blk_cnt,
             pool->free_blk_cnt, pool->min_free_blk_cnt);

@@ -208,6 +208,8 @@ SDK_LIB += $(REL_LIB)/libss_pqp.a
 # SDK_LIB += -l$(KO_PREFIX)_mcf_vi
 SDK_LIB += -l$(KO_PREFIX)_sensor_i2c
 SDK_LIB += -l$(KO_PREFIX)_sensor_spi
+SDK_LIB += -l$(KO_PREFIX)_pwm
+SDK_LIB += -l$(KO_PREFIX)_piris
 #SDK_LIB += -ltde
 
 ifeq ($(CONFIG_OT_AUDIO_SUPPORT),y)
@@ -219,6 +221,14 @@ SDK_LIB += -l$(KO_PREFIX)_adec
 SDK_LIB += -l$(KO_PREFIX)_acodec
 
 MPI_LIBS += $(AUDIO_LIBA)
+endif
+
+ifeq ($(GYRO_DIS),y)
+SDK_LIB +=	-l$(KO_PREFIX)_motionfusion_user
+SDK_LIB +=	-l$(KO_PREFIX)_gyrodis
+SDK_LIB +=	-l$(KO_PREFIX)_spi
+SDK_LIB +=	-lmotionsensor_mng
+SDK_LIB +=	-lmotionsensor_chip
 endif
 
 ifeq ($(CONFIG_OT_HEIF_SUPPORT),y)

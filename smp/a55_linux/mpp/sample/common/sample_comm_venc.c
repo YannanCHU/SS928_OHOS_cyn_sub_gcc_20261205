@@ -1121,7 +1121,7 @@ static td_void sample_comm_venc_mjpeg_fixqp_param_init(ot_venc_chn_attr *venc_ch
     ot_venc_mjpeg_fixqp mjpege_fixqp;
 
     venc_chn_attr->rc_attr.rc_mode = OT_VENC_RC_MODE_MJPEG_FIXQP;
-    mjpege_fixqp.qfactor = 95; /* 95 is a number */
+    mjpege_fixqp.qfactor = 75; /* 75 is a number */
     mjpege_fixqp.src_frame_rate = frame_rate;
     mjpege_fixqp.dst_frame_rate = frame_rate;
 
@@ -1777,7 +1777,7 @@ td_s32 sample_comm_venc_snap_process(ot_venc_chn venc_chn, td_u32 snap_cnt, td_b
     td_u32 i;
     td_s32 ret;
 #ifndef CONFIG_USER_SPACE
-    fd_set read_fds;
+    osal_fd_set read_fds;
     td_s32 venc_fd = 0;
     struct timeval timeout_val;
 
@@ -1792,11 +1792,11 @@ td_s32 sample_comm_venc_snap_process(ot_venc_chn venc_chn, td_u32 snap_cnt, td_b
     }
 
     for (i = 0; i < snap_cnt; i++) {
-        FD_ZERO(&read_fds);
-        FD_SET(venc_fd, &read_fds);
+        OSAL_FD_ZERO(&read_fds);
+        OSAL_FD_SET(venc_fd, &read_fds);
         timeout_val.tv_sec  = 10; // 10 : 10 seconds
         timeout_val.tv_usec = 0;
-        ret = select(venc_fd + 1, &read_fds, NULL, NULL, &timeout_val);
+        ret = OSAL_SELECT(venc_fd + 1, &read_fds, NULL, NULL, &timeout_val);
         if (ret < 0) {
             sample_print("snap select failed!\n");
             return TD_FAILURE;
@@ -1804,7 +1804,7 @@ td_s32 sample_comm_venc_snap_process(ot_venc_chn venc_chn, td_u32 snap_cnt, td_b
             sample_print("snap time out!\n");
             return TD_FAILURE;
         } else {
-            if (FD_ISSET(venc_fd, &read_fds)) {
+            if (OSAL_FD_ISSET(venc_fd, &read_fds)) {
                 check_return(sample_comm_get_snap_stream(venc_chn, save_jpg, save_thm), "get_snap_stream");
             }
         }
@@ -1832,7 +1832,7 @@ td_s32 sample_comm_venc_snap_process(ot_venc_chn venc_chn, td_u32 snap_cnt, td_b
 td_s32 sample_comm_venc_save_jpeg(ot_venc_chn venc_chn, td_u32 snap_cnt)
 {
     struct timeval timeout_val;
-    fd_set read_fds;
+    osal_fd_set read_fds;
     td_s32 venc_fd;
     td_s32 ret;
     td_u32 i;
@@ -1845,11 +1845,11 @@ td_s32 sample_comm_venc_save_jpeg(ot_venc_chn venc_chn, td_u32 snap_cnt)
         return TD_FAILURE;
     }
     for (i = 0; i < snap_cnt; i++) {
-        FD_ZERO(&read_fds);
-        FD_SET(venc_fd, &read_fds);
+        OSAL_FD_ZERO(&read_fds);
+        OSAL_FD_SET(venc_fd, &read_fds);
         timeout_val.tv_sec  = 10; // 10 : 10 seconds
         timeout_val.tv_usec = 0;
-        ret = select(venc_fd + 1, &read_fds, NULL, NULL, &timeout_val);
+        ret = OSAL_SELECT(venc_fd + 1, &read_fds, NULL, NULL, &timeout_val);
         if (ret < 0) {
             sample_print("snap select failed!\n");
             return TD_FAILURE;
@@ -1857,7 +1857,7 @@ td_s32 sample_comm_venc_save_jpeg(ot_venc_chn venc_chn, td_u32 snap_cnt)
             sample_print("snap time out!\n");
             return TD_FAILURE;
         } else {
-            if (FD_ISSET(venc_fd, &read_fds)) {
+            if (OSAL_FD_ISSET(venc_fd, &read_fds)) {
                 check_return(sample_comm_get_snap_stream(venc_chn, TD_TRUE, TD_FALSE), "get_snap_stream");
             }
         }
@@ -2976,13 +2976,13 @@ static td_s32 sample_comm_get_stream_from_one_channl_svc_t(sample_comm_venc_stre
 }
 
 static td_void sample_comm_fd_isset_svc_t(sample_comm_venc_stream_proc_info *stream_proc_info,
-    fd_set *read_fds, ot_venc_stream_buf_info *stream_buf_info, td_s32 venc_max_chn)
+    osal_fd_set *read_fds, ot_venc_stream_buf_info *stream_buf_info, td_s32 venc_max_chn)
 {
     td_s32 i, ret;
     ot_unused(venc_max_chn);
 
     for (i = 0; i < stream_proc_info->chn_total; i++) {
-        if (FD_ISSET(stream_proc_info->venc_fd[i], read_fds)) {
+        if (OSAL_FD_ISSET(stream_proc_info->venc_fd[i], read_fds)) {
             ret = sample_comm_get_stream_from_one_channl_svc_t(stream_proc_info, i, stream_buf_info);
             if (ret == SAMPLE_RETURN_CONTINUE) {
                 continue;
@@ -3001,7 +3001,7 @@ td_void *sample_comm_venc_get_venc_stream_proc_svc_t(td_void *p)
 
     sample_venc_getstream_para *para = TD_NULL;
     struct timeval timeout_val;
-    fd_set read_fds;
+    osal_fd_set read_fds;
     ot_venc_stream_buf_info stream_buf_info[OT_VENC_MAX_CHN_NUM];
     sample_comm_venc_stream_proc_info stream_proc_info = {0};
 
@@ -3024,13 +3024,13 @@ td_void *sample_comm_venc_get_venc_stream_proc_svc_t(td_void *p)
 
     /* step 2:  start to get streams of each channel. */
     while (para->thread_start == TD_TRUE) {
-        FD_ZERO(&read_fds);
+        OSAL_FD_ZERO(&read_fds);
         for (i = 0; i < stream_proc_info.chn_total; i++) {
-            FD_SET(stream_proc_info.venc_fd[i], &read_fds);
+            OSAL_FD_SET(stream_proc_info.venc_fd[i], &read_fds);
         }
         timeout_val.tv_sec = 2; /* 2 is a number */
         timeout_val.tv_usec = 0;
-        ret = select(stream_proc_info.maxfd + 1, &read_fds, TD_NULL, TD_NULL, &timeout_val);
+        ret = OSAL_SELECT(stream_proc_info.maxfd + 1, &read_fds, TD_NULL, TD_NULL, &timeout_val);
         if (ret < 0) {
             sample_print("select failed!\n");
             break;
