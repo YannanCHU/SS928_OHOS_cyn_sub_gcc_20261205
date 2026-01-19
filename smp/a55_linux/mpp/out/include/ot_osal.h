@@ -73,6 +73,15 @@ void osal_up(osal_semaphore_t *sem);
 /* notice:must be called when kmod exit, other wise will lead to memory leak; */
 void osal_sema_destroy(osal_semaphore_t *sem);
 
+/* completion api */
+#define OSAL_HZ    100
+typedef struct osal_completion {
+    void *comp;
+} osal_completion_t;
+void osal_init_completion(struct osal_completion *comp);
+int osal_wait_for_completion_timeout(struct osal_completion *comp, long timeout_ms);
+void osal_complete(struct osal_completion *comp);
+
 /* mutex api */
 typedef struct osal_mutex {
     void *mutex;

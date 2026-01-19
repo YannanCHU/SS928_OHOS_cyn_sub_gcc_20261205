@@ -208,8 +208,58 @@ static td_void SENSOR_I2C_exit()
     ot_dev_exit();
 }
 
+static td_void PWM_exit()
+{
+    ot_pwm_mod_exit();
+}
+
+static td_void PIRIS_exit()
+{
+    ot_piris_mod_exit();
+}
+#ifdef OT_GYRODIS_SUPPORT
+static td_void GYRO_SPI_exit()
+{
+    ot_motionsensor_mod_exit();
+}
+
+static td_void GYRO_DIS_exit()
+{
+    ot_gyrodis_mod_exit();
+}
+
+static td_void MOTION_FUSION_exit()
+{
+    motionfusion_exit();
+}
+
+static td_void MOTION_SENSOR_MNG_exit()
+{
+    ot_motionsensor_mng_exit();
+}
+
+static td_void MOTION_SENSOR_CHIP_exit()
+{
+    ot_motionsensor_chip_exit();
+}
+
+static td_void GYRO_exit()
+{
+    MOTION_SENSOR_CHIP_exit();
+    MOTION_SENSOR_MNG_exit();
+    MOTION_FUSION_exit();
+    GYRO_DIS_exit();
+    GYRO_SPI_exit();
+}
+#endif
+
 td_void SDK_exit(void)
 {
+#ifdef OT_GYRODIS_SUPPORT
+    GYRO_exit();
+#endif
+    PIRIS_exit();
+    PWM_exit();
     SENSOR_I2C_exit();
 
     AUDIO_exit();

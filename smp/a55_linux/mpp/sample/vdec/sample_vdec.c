@@ -90,7 +90,9 @@ static td_void sample_vdec_usage(const char *s_prg_nm)
     printf("\t1:  VDEC(H264 PLAYBACK)-VPSS-VO\n");
     printf("\t2:  VDEC(JPEG PLAYBACK)-VPSS-VO\n");
     printf("\t3:  VDEC(H265 LOWDELAY PREVIEW)-VPSS-VO\n");
+#ifdef SAMPLE_HEIC_SUPPORT
     printf("\t4:  VDEC(HEIC H265 PLAYBACK PREVIEW)-VPSS-VO\n");
+#endif
     printf("/************************************/\n\n");
 }
 
@@ -480,6 +482,7 @@ circle_send:
     return;
 }
 
+#ifdef SAMPLE_HEIC_SUPPORT
 static td_void sample_send_heic_to_vdec(const char *stream_name)
 {
 #ifdef CONFIG_OT_HEIF_SUPPORT
@@ -533,6 +536,7 @@ FAIL:
     heif_destroy(handle);
 #endif
 }
+#endif
 
 static td_void sample_send_stream_to_vdec(sample_vdec_attr *sample_vdec, td_u32 arr_len, td_u32 vdec_chn_num,
     const char *stream_name)
@@ -648,6 +652,7 @@ stop_sys:
     return ret;
 }
 
+#ifdef SAMPLE_HEIC_SUPPORT
 static td_s32 sample_heic_h265_vdec_vpss_vo(td_void)
 {
     td_s32 ret;
@@ -707,6 +712,7 @@ stop_sys:
 
     return ret;
 }
+#endif
 
 static td_s32 sample_h264_vdec_vpss_vo(td_void)
 {
@@ -920,10 +926,12 @@ static td_s32 sample_choose_case(const char argv1, const char *argv0)
             ret = sample_h265_lowdelay_vdec_vpss_vo();
             break;
         }
+#ifdef SAMPLE_HEIC_SUPPORT
         case '4': {
             ret = sample_heic_h265_vdec_vpss_vo();
             break;
         }
+#endif
         default: {
             sample_print("the index is invalid!\n");
             sample_vdec_usage(argv0);

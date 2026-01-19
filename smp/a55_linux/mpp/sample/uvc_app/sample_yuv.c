@@ -165,7 +165,7 @@ static td_s32 sample_yuv_prepare_vb(const ot_video_frame *v_frame_info, ot_video
     v_frame->stride[1] = cal_config.main_stride;
 
     v_frame->compress_mode = OT_COMPRESS_MODE_NONE;
-    v_frame->pixel_format  = OT_PIXEL_FORMAT_VYUY_PACKAGE_422;
+    v_frame->pixel_format  = OT_PIXEL_FORMAT_VY1UY0_PACKAGE_422;
     v_frame->video_format  = OT_VIDEO_FORMAT_LINEAR;
     v_frame->dynamic_range = v_frame_info->dynamic_range;
 

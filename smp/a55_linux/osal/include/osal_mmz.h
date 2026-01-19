@@ -5,12 +5,12 @@
  * modify it under the terms of the GNU General Public License
  * as published by the Free Software Foundation; either version 2
  * of the License, or (at your option) any later version.
- * 
+ *
  * This program is distributed in the hope that it will be useful,
  * but WITHOUT ANY WARRANTY; without even the implied warranty of
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
  * GNU General Public License for more details.
- * 
+ *
  * You should have received a copy of the GNU General Public License
  * along with this program; if not, see
  * <https://www.gnu.org/licenses/>.
@@ -297,13 +297,13 @@ typedef enum {
 #define IOC_MMZ_GET_MEM_PROCESS_ISOLATION _IO('p', IOC_MMZ_GET_MEM_PROCESS_ISOLATION_NR)
 #define IOC_MMZ_PHYS_TO_HANDLE            _IOWR('p', IOC_MMZ_PHYS_TO_HANDLE_NR, mmb_user_info)
 
-#define IOC_MMB_MEM_SHARE          _IOW('s', IOC_MMB_MEM_SHARE_NR, struct mmb_info)
-#define IOC_MMB_MEM_UNSHARE        _IOW('s', IOC_MMB_MEM_UNSHARE_NR, struct mmb_info)
-#define IOC_MMB_MEM_SHARE_ALL      _IOW('s', IOC_MMB_MEM_SHARE_ALL_NR, struct mmb_info)
-#define IOC_MMB_MEM_UNSHARE_ALL    _IOW('s', IOC_MMB_MEM_UNSHARE_ALL_NR, struct mmb_info)
-#define IOC_MMB_VIRT_GET_SYS_MEM   _IOWR('s', IOC_MMB_VIRT_GET_SYS_MEM_NR, struct mmb_info)
-#define IOC_MMB_PHYS_GET_SYS_MEM   _IOWR('s', IOC_MMB_PHYS_GET_SYS_MEM_NR, struct mmb_info)
-#define IOC_MMB_HANDLE_GET_SYS_MEM _IOWR('s', IOC_MMB_HANDLE_GET_SYS_MEM_NR, struct mmb_info)
+#define IOC_MMB_MEM_SHARE          _IOW('s', IOC_MMB_MEM_SHARE_NR, struct mmb_share_info)
+#define IOC_MMB_MEM_UNSHARE        _IOW('s', IOC_MMB_MEM_UNSHARE_NR, struct mmb_share_info)
+#define IOC_MMB_MEM_SHARE_ALL      _IOW('s', IOC_MMB_MEM_SHARE_ALL_NR, struct mmb_share_info)
+#define IOC_MMB_MEM_UNSHARE_ALL    _IOW('s', IOC_MMB_MEM_UNSHARE_ALL_NR, struct mmb_share_info)
+#define IOC_MMB_VIRT_GET_SYS_MEM   _IOWR('s', IOC_MMB_VIRT_GET_SYS_MEM_NR, struct mmb_share_info)
+#define IOC_MMB_PHYS_GET_SYS_MEM   _IOWR('s', IOC_MMB_PHYS_GET_SYS_MEM_NR, struct mmb_share_info)
+#define IOC_MMB_HANDLE_GET_SYS_MEM _IOWR('s', IOC_MMB_HANDLE_GET_SYS_MEM_NR, struct mmb_share_info)
 
 #define IOC_MMB_ADD_REF            _IO('r', IOC_MMB_ADD_REF_NR) /* ioctl(file, cmd, arg), arg is mmb_addr */
 #define IOC_MMB_DEC_REF            _IO('r', IOC_MMB_DEC_REF_NR) /* ioctl(file, cmd, arg), arg is mmb_addr */

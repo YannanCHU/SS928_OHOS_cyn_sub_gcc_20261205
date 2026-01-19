@@ -5,12 +5,12 @@
  * modify it under the terms of the GNU General Public License
  * as published by the Free Software Foundation; either version 2
  * of the License, or (at your option) any later version.
- * 
+ *
  * This program is distributed in the hope that it will be useful,
  * but WITHOUT ANY WARRANTY; without even the implied warranty of
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
  * GNU General Public License for more details.
- * 
+ *
  * You should have received a copy of the GNU General Public License
  * along with this program; if not, see
  * <https://www.gnu.org/licenses/>.
@@ -1443,7 +1443,6 @@ static td_s32 gfbg_drv_graphics_get_vo_dev(td_u32 int_status, ot_vo_dev *vo_dev)
      * All reported interrupts can only be cleared one by one in GFBG_DRV_GraphicsGetINTDev
      */
     if (g_drv_ops.gfbg_drv_graphics_get_int_dev(int_status, vo_dev) != TD_SUCCESS) {
-        gfbg_error("gfbg_drv_graphics_get_int_dev failure!\n");
         return TD_FAILURE;
     }
 

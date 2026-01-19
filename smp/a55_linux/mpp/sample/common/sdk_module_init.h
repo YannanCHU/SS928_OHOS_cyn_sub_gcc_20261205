@@ -60,6 +60,15 @@ int ot_vdec_mod_init(void);
 int ot_jpegd_mod_init(void);
 int ot_vfmw_mod_init(td_s32 chn_num);
 int ot_dev_init(void);
+int ot_pwm_mod_init(void);
+int ot_piris_mod_init(void);
+#ifdef OT_GYRODIS_SUPPORT
+int ot_motionsensor_mod_init(void);
+int motionfusion_init(td_void);
+int ot_motionsensor_mng_init(td_void);
+int ot_gyrodis_mod_init(td_void);
+int ot_motionsensor_chip_init(td_void);
+#endif
 
 void ot_base_mod_exit(void);
 void ot_sys_mod_exit(void);
@@ -92,6 +101,15 @@ void ot_pqp_mod_exit(void);
 void ot_ive_mod_exit(void);
 void ot_mau_mod_exit(void);
 void ot_dev_exit(void);
+void ot_pwm_mod_exit(void);
+void ot_piris_mod_exit(void);
+#ifdef OT_GYRODIS_SUPPORT
+void ot_motionsensor_mod_exit(void);
+void motionfusion_exit(td_void);
+void ot_motionsensor_mng_exit(td_void);
+void ot_gyrodis_mod_exit(td_void);
+void ot_motionsensor_chip_exit(td_void);
+#endif
 
 td_void SDK_init(void);
 td_void SDK_exit(void);
