@@ -2675,6 +2675,7 @@ td_s32 main(td_s32 argc, td_char *argv[])
     sigaction(SIGINT, &sig_exit, TD_NULL);
     sigaction(SIGTERM, &sig_exit, TD_NULL);
 #endif
+    SDK_init();
     sample_uvc_init(&dev, &ctrl_info);
     opterr = 0;
 
@@ -2683,7 +2684,6 @@ td_s32 main(td_s32 argc, td_char *argv[])
         return TD_FAILURE;
     }
 
-    SDK_init();
     ret = sample_uvc_prepare_to_set_ctrl(argc, argv, &dev, &ctrl_info, &type);
     if (ret != TD_SUCCESS) {
         return ret;

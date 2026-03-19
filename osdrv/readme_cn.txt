@@ -1,6 +1,6 @@
 1.osdrv 顶层 Makefile 使用说明
 注意：a. 本 readme 针对 ss928v100 进行说明;
-      	b. bootloader 使用  aarch64-openeuler-linux-gnu 64bit工具链进行编译，需要从https://gitee.com/openeuler/yocto-meta-openeuler/releases下载，使用前需要将其添加到环境变量中	
+      	b. bootloader 使用  aarch64-openeuler-linux-gnu 64bit工具链进行编译，需要从https://gitee.com/openeuler/yocto-meta-openeuler/releases下载，使用前需要将其添加到环境变量中
 
 编译具体命令如下：
 

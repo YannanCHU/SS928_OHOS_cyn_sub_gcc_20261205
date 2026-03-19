@@ -85,12 +85,20 @@ NOTE: Makefile will parse it, plase define it as Hex. eg: 0xFFFF0C00 */
 #define DDR_TRAINING_RUN_STACK      0x04010c00
 
 #define DDR_RELATE_REG_DECLARE
+/* [CUSTOM] ddr training version flag */
+#define SYSCTRL_DDR_TRAINING_VERSION_FLAG  0xb4
+#define SYSCTRL_DDR_TRAINING_CTX        0xb8
+#define SYSCTRL_DDR_TRAINING_PHY        0xbc
+#define SYSCTRL_DDR_SIZE    0xc4
 struct tr_custom_reg {
 	unsigned int ddrt_clk_reg;
 	unsigned int age_compst_en[DDR_PHY_NUM];
 	unsigned int trfc_en[DDR_PHY_NUM];
 	unsigned int ddrt_ctrl;
 };
+
+int hal_ddr_boot_cmd_save(struct tr_custom_reg *custom_reg);
+void hal_ddr_boot_cmd_restore(const struct tr_custom_reg *custom_reg);
 int ddr_boot_cmd_save(struct tr_custom_reg *custom_reg);
 void ddr_boot_cmd_restore(const struct tr_custom_reg *custom_reg);
 int ddr_get_cksel(void);

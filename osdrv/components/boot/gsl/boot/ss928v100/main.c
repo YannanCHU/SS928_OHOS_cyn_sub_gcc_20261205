@@ -30,6 +30,7 @@
 #include "../drivers/uart/uart.h"
 #include "../drivers/sdio/sdhci.h"
 #include "../drivers/sdio/fat.h"
+#include "../drivers/ddr_init/ddr_hal_context.h"
 #include "../drivers/usb3/usb3.h"
 #include "../drivers/emmc/emmc.h"
 
@@ -513,6 +514,13 @@ static void set_qosbuf_cfg(void)
 
 static void ddr_training(void)
 {
+	struct ddr_hal_context ctx;
+	struct ddr_hal_phy_all phy_all;
+
+	/* ddr ctx cfg */
+	ddr_hal_set_cfg_addr((uintptr_t)&ctx, (uintptr_t)&phy_all);
+	ddr_hal_cfg_init();
+
 	set_qosbuf_cfg();
 
 	ddr_set_rdqbdl_def_val();
@@ -739,6 +747,7 @@ static int system_init()
 	svb_voltage_change();
 	ddr_training();
 	ddr_debug();
+	ddr_capat_adapt_start();
 #ifdef DDR_SCRAMB_ENABLE
 	ddr_scrambling();
 #endif
