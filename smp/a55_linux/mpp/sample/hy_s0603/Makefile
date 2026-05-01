@@ -39,18 +39,16 @@ OBJS = $(SRCS:%.c=%.o)
 # $(error "===[$(COMM_INC)]====")
 
 LIB_NAME := libsns_hy_s0603
-TARGETLIB := $(LIBPATH)/$(LIB_NAME).a
+TARGETLIB := $(LIBPATH)/$(LIB_NAME).so
 TARGETLIB_SO := $(LIBPATH)/$(LIB_NAME).so
 
-all:$(TARGETLIB)
-$(TARGETLIB):$(OBJS)
+all:$(TARGETLIB_SO)
+$(TARGETLIB_SO):$(OBJS)
 	@mkdir -p $(LIBPATH)
-	@($(AR) $(ARFLAGS) $(TARGETLIB) $(OBJS))
-	@($(CC) $(ARFLAGS_SO) $(TARGETLIB_SO) $(OBJS))
-	@cp -f $(TARGETLIB) $(REL_LIB)/
+	@$(CC) $(ARFLAGS_SO) $(TARGETLIB_SO) $(OBJS)
 	@cp -f $(TARGETLIB_SO) $(REL_LIB)/
 
 clean:
-	@$(RM) -rf $(TARGETLIB) $(OBJS)
+	@$(RM) -rf $(TARGETLIB_SO) $(OBJS)
 	@$(RM) -rf $(LIBPATH)
 
