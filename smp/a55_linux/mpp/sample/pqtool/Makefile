@@ -18,7 +18,7 @@ LIBS+= -lss_isp -lot_isp -lss_mpi -lss_upvqe -lss_dnvqe -lss_voice_engine -lsecu
 LIBS+= -lss_pqp -lss_hnr -lss_dpu_match -lss_dpu_rect
 LIBS+= -lss_hdmi
 
-LIBS += $(SDK_DIR)/smp/a55_linux/mpp/out/lib/svp_npu/libsvp_acl.so
+LIBS += -L$(SDK_DIR)/smp/a55_linux/mpp/out/lib/svp_npu -lsvp_acl
 LIBS += -L$(SDK_DIR)/smp/a55_linux/mpp/out/lib/svp_npu -lprotobuf-c
 
 MPP_DIR = $(SDK_DIR)/smp/a55_linux/mpp/out
