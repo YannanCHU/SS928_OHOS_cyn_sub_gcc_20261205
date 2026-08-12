@@ -4,12 +4,12 @@ OSDRV_DIR ?= ../../osdrv
 MAKE=make
 CHIP ?= ss928v100
 
-UBOOT_VER ?=u-boot-2020.01
+UBOOT_VER ?=u-boot-2024.07
 UBOOT_TAR:=$(UBOOT_VER).tar.bz2
 ARCH_TYPE ?= arm64
 ARM_ARCH_VERSION ?=armv8
 UBOOT_REG_BIN :=$(CHIP)_reg_info.bin
-UBOOT_PATCH_NAME:=u-boot-2020.01
+UBOOT_PATCH_NAME:=u-boot-2024.07
 
 BOOT_MEDIA ?= spi
 ifeq ($(BOOT_MEDIA), spi)
