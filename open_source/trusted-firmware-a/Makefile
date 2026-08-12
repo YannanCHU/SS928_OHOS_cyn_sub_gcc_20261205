@@ -14,11 +14,11 @@ else
 $(warning "warning: "$(CHIP)" is invalid")
 endif
 
-ATF_VER:=arm-trusted-firmware-2.2
-ATF_TAR:=arm-trusted-firmware-2.2.tar.gz
+ATF_VER:=arm-trusted-firmware-lts-v2.12.4
+ATF_TAR:=arm-trusted-firmware-lts-v2.12.4.tar.gz
 
 OSDRV_CROSS ?= aarch64-v01c01-linux-gnu
-export LDFLAGS = --no-warn-rwx-segments
+export LDFLAGS = -Wl,--no-warn-rwx-segments
 
 GREEN = "\e[32;1m"
 DONE    = "\033[0m"
@@ -43,7 +43,7 @@ UIMAGE ?=uImage_$(CHIP)
 all:
 ifneq ($(BUILD_DIR)/$(ATF_VER), $(wildcard $(BUILD_DIR)/$(ATF_VER)))
 	pushd $(BUILD_DIR);tar xzf $(ATF_TAR) -C .;popd
-	pushd $(BUILD_DIR)/$(ATF_VER);patch -p1 < ../trusted-firmware-a-2.2.patch;popd
+	pushd $(BUILD_DIR)/$(ATF_VER);patch -p1 < ../arm-trusted-firmware-lts-v2.12.4.patch;popd
 endif
 	find $(BUILD_DIR)/$(ATF_VER) | xargs touch
 	$(MAKE) -C $(BUILD_DIR)/$(ATF_VER) PLAT=$(BUILD_CHIP) SPD=none BL33=$(BUILD_DIR)/../linux/$(KERNEL_VER)/arch/arm64/boot/uImage \

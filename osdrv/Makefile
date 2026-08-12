@@ -58,7 +58,7 @@ endif
 export KERNEL_CFG:=$(CHIP)$(MEDIUM_FLAG)defconfig
 export UBOOT_CONFIG:=$(CHIP)$(MEDIUM_FLAG)defconfig
 
-ATF_VER:=arm-trusted-firmware-2.2
+ATF_VER:=arm-trusted-firmware-lts-v2.12.4
 ATF_TAR:=$(ATF_VER).tar.gz
 ATF_DIR:=$(OPEN_SOURCE)/trusted-firmware-a
 
@@ -66,7 +66,7 @@ KERNEL_VER:=linux-6.6.y
 KERNEL_DIR:=$(OPEN_SOURCE)/linux
 
 UBOOT_REG_BIN:=$(CHIP)_reg_info.bin
-UBOOT_VER:=u-boot-2020.01
+UBOOT_VER:=u-boot-2024.07
 UBOOT_DIR:=$(OPEN_SOURCE)/u-boot
 UBOOT_TAR:=$(UBOOT_VER).tar.bz2
 
